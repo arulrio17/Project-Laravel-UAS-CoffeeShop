@@ -1,0 +1,43 @@
+/* Tailwind v4: import dulu, lalu loader yang sudah di-scope */
+@import 'tailwindcss';
+@import './coffee-loader.css';
+
+/* Beri tahu Tailwind folder yang dipindai untuk class */
+@source '../views';
+
+/* Token palet dan font (pengganti tailwind.config.js) */
+@theme {
+  --color-ink: #14110f;
+  --color-ink-soft: #1c1714;
+  --color-surface: #211b17;
+  --color-surface-raised: #26201b;
+  --color-line: #3a2f26;
+  --color-bronze: #a98258;
+  --color-bronze-dim: #7d6244;
+  --color-gild: #e6c69c;
+  --color-gild-deep: #d9b382;
+  --color-ember: #c4531f;
+  --color-ember-deep: #9c3d14;
+  --color-parchment: #f1e6d3;
+  --color-parchment-dim: #cdbfa8;
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { @apply bg-ink text-parchment font-sans antialiased; scroll-behavior: smooth; }
+  body { @apply min-h-screen bg-ink; }
+  ::selection { @apply bg-gild text-ink; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gild; }
+}
+
+@layer components {
+  .rule { @apply border-t border-line; }
+  .editorial { @apply font-serif italic text-gild; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .cs-coffee-loader, .cs-coffee-loader * { animation: none !important; }
+}
